@@ -1,0 +1,44 @@
+{
+  "name": "weather-forecast-app",
+  "version": "1.0.0",
+  "description": "A simple weather forecasting app that retrieves weather data for Bangkok from the Open-Meteo API.",
+  "main": "src/app.ts",
+  "scripts": {
+    "dev": "ts-node src/app.ts",
+    "build": "tsc",
+    "test:cover": "jest --coverage",
+    "test": "jest",
+    "weather": "ts-node src/scripts/fetchWeather.ts"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": ["<rootDir>/src"],
+    "testMatch": ["**/*.test.ts"],
+    "collectCoverageFrom": [
+      "src/**/*.ts",
+      "!src/scripts/**",
+      "!src/app.ts"
+    ],
+    "coverageThreshold": {
+      "global": { "lines": 80, "functions": 80 }
+    }
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@types/dotenv": "^6.1.1",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^27.0.2",
+    "@types/node": "^16.11.7",
+    "jest": "^27.0.6",
+    "ts-jest": "^29.4.9",
+    "ts-node": "^10.4.0",
+    "typescript": "^4.5.4"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}

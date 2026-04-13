@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Forecast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ─── Animated background bubbles ─── -->
+  <div class="bg-bubble bubble-1"></div>
+  <div class="bg-bubble bubble-2"></div>
+  <div class="bg-bubble bubble-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- ─── Header ─── -->
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="title-icon">🌤️</span> Weather Forecast
+      </h1>
+    </header>
+
+    <!-- ─── Search bar ─── -->
+    <section class="search-section">
+      <form class="search-form" id="searchForm">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="cityInput"
+            class="search-input"
+            placeholder="Search city… (e.g. Bangkok, London)"
+            aria-label="Enter city name"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="search-btn">Search</button>
+        </div>
+      </form>
+
+      <!-- Unit toggle -->
+      <div class="unit-toggle" id="unitToggle">
+        <button class="unit-btn active" data-unit="c">°C</button>
+        <button class="unit-btn" data-unit="f">°F</button>
+      </div>
+    </section>
+
+    <!-- ─── Error message ─── -->
+    <div class="error-banner hidden" id="errorBanner" aria-live="polite" role="alert">
+      <span>⚠️</span>
+      <span id="errorText">Something went wrong.</span>
+    </div>
+
+    <!-- ─── Loading spinner ─── -->
+    <div class="loading hidden" id="loading" aria-live="assertive" role="status">
+      <div class="spinner"></div>
+      <p>Fetching weather data…</p>
+    </div>
+
+    <!-- ─── Current weather card ─── -->
+    <section class="current-weather hidden" id="currentWeather">
+      <div class="weather-card">
+
+        <div class="card-top">
+          <div class="city-info">
+            <h2 class="city-name" id="cityName">—</h2>
+            <p class="updated-at" id="updatedAt">—</p>
+          </div>
+          <div class="weather-icon-wrap" id="weatherIconWrap">☀️</div>
+        </div>
+
+        <div class="card-center">
+          <div class="temperature" id="temperature">—</div>
+          <div class="description" id="description">—</div>
+        </div>
+
+        <div class="card-stats">
+          <div class="stat">
+            <span class="stat-icon">💧</span>
+            <div>
+              <p class="stat-label">Humidity</p>
+              <p class="stat-value" id="humidity">—</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <span class="stat-icon">💨</span>
+            <div>
+              <p class="stat-label">Wind Speed</p>
+              <p class="stat-value" id="windspeed">—</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 7-day forecast section ─── -->
+    <section class="forecast-section hidden" id="forecastSection">
+      <h3 class="section-title">7-Day Forecast</h3>
+      <div class="forecast-carousel-wrapper">
+        <button class="carousel-btn carousel-btn--prev" id="carouselPrev" aria-label="Previous day">&#8249;</button>
+        <div class="forecast-grid" id="forecastGrid">
+          <!-- Cards injected by JS -->
+        </div>
+        <button class="carousel-btn carousel-btn--next" id="carouselNext" aria-label="Next day">&#8250;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- ─── Footer ─── -->
+    <footer class="app-footer">
+      Powered by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>
+    </footer>
+
+  </div><!-- /.app-wrapper -->
+
+  <script src="app.js"></script>
+</body>
+</html>
